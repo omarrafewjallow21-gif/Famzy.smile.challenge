@@ -497,8 +497,7 @@
 
     function buildReportPayload(statusTag) {
       const answeredEntries = questions
-        .map((item, idx) => (answers[idx] ? `Q${idx + 1}: ${item.q}
-Answer: ${answers[idx]}` : null))
+        .map((item, idx) => (answers[idx] ? `Q${idx + 1}: ${item.q}\nAnswer: ${answers[idx]}` : null))
         .filter(Boolean);
 
       const answeredCount = answeredEntries.length;
@@ -508,9 +507,7 @@ Answer: ${answers[idx]}` : null))
         Status: statusTag,
         Progress: `${answeredCount} out of ${questions.length} questions answered`,
         Timestamp: new Date().toLocaleString(),
-        Responses: answeredEntries.length > 0 ? answeredEntries.join("
-
-") : "Opened quiz but did not select an answer yet."
+        Responses: answeredEntries.length > 0 ? answeredEntries.join("\n\n") : "Opened quiz but did not select an answer yet."
       };
     }
 
@@ -602,15 +599,11 @@ Answer: ${answers[idx]}` : null))
     }
 
     function getFormattedShareText() {
-      let lines = ["🌟 Official Famzy Anti-Shyness Vibe Check Results 🌟
-"];
+      let lines = ["🌟 Official Famzy Anti-Shyness Vibe Check Results 🌟\n"];
       questions.forEach((item, idx) => {
-        lines.push(`${idx + 1}. ${item.q}
-👉 ${answers[idx] || "Skipped"}
-`);
+        lines.push(`${idx + 1}. ${item.q}\n👉 ${answers[idx] || "Skipped"}\n`);
       });
-      return lines.join("
-");
+      return lines.join("\n");
     }
 
     startBtn.addEventListener("click", () => {
@@ -634,30 +627,4 @@ Answer: ${answers[idx]}` : null))
       } catch (e) {
         const ta = document.createElement("textarea");
         ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        statusNote.textContent = "All 15 answers copied to clipboard! 📋";
-      }
-    });
-
-    waBtn.addEventListener("click", () => {
-      const text = encodeURIComponent(getFormattedShareText());
-      window.open(`https://wa.me/?text=${text}`, "_blank");
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && !isCompleted) {
-        sendAutomaticEmail("QUIT HALFWAY / LEFT PAGE", true);
-      }
-    });
-
-    window.addEventListener("pagehide", () => {
-      if (!isCompleted) {
-        sendAutomaticEmail("CLOSED TAB HALFWAY", true);
-      }
-    });
-  </script>
-</body>
-</html>
+        document.bo
